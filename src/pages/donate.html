@@ -1,0 +1,82 @@
+<!--meta {"title": "Donate", "description": "Donate to ALOG Legacy Foundation and help children in Ghana stay in school, eat well and learn skills for life.", "nav": "donate", "priority": "0.9", "hero_title": "Give a child a brighter tomorrow", "hero_lead": "Every gift, big or small, goes straight to children and families who need it."} -->
+
+    <section class="section">
+      <div class="container donate-page">
+        <form class="card-form donate-form donate-form--page" id="donate-form" novalidate>
+          <h2 class="form-title">Choose your gift</h2>
+          <fieldset class="seg">
+            <legend class="visually-hidden">How often</legend>
+            <label><input type="radio" name="frequency" value="once" checked><span>One time</span></label>
+            <label><input type="radio" name="frequency" value="monthly"><span>Monthly</span></label>
+          </fieldset>
+          <fieldset class="chips chips--light">
+            <legend class="visually-hidden">Amount</legend>
+            <label><input type="radio" name="amount" value="50"><span>GH₵ 50</span></label>
+            <label><input type="radio" name="amount" value="100" checked><span>GH₵ 100</span></label>
+            <label><input type="radio" name="amount" value="250"><span>GH₵ 250</span></label>
+            <label><input type="radio" name="amount" value="500"><span>GH₵ 500</span></label>
+            <label class="chips__custom"><span class="visually-hidden">Other amount in cedis</span><input type="number" name="custom" min="1" inputmode="numeric" placeholder="Other GH₵"></label>
+          </fieldset>
+          <label class="field">
+            <span>Where should it go?</span>
+            <select id="donate-cause" name="cause">
+              <option value="needed-most">Where it's needed most</option>
+              <option value="back-to-school">Back to School</option>
+              <option value="care-nutrition">Care &amp; Nutrition</option>
+              <option value="skills-for-life">Skills for Life</option>
+              <option value="sponsor">Sponsor a child</option>
+            </select>
+          </label>
+          <button class="btn btn--gold btn--block" type="submit" id="donate-btn">Give GH₵ 100 via WhatsApp</button>
+          <p class="form-note" id="donate-error" role="alert" hidden></p>
+          <p class="form-small">We'll reply on WhatsApp with our Mobile Money and bank details, then send a receipt once your gift arrives. See our <a href="donation-terms.html">donation terms</a>.</p>
+        </form>
+
+        <div class="donate-page__side">
+          <!-- TODO: add MoMo number/merchant name and bank details here once confirmed by ALOG -->
+          <h2>Other ways to give</h2>
+          <ul class="give-list">
+            <li><h3>Mobile Money or bank transfer</h3><p>Message us on <a href="https://wa.me/233558472722" target="_blank" rel="noopener">WhatsApp</a> or call <a href="tel:+233558472722">055 847 2722</a> and we'll share the details.</p></li>
+            <li><h3>Donate items</h3><p>School bags, books, uniforms, sandals and non-perishable food. <a href="contact.html?reason=items">Arrange a drop-off</a>.</p></li>
+            <li><h3>Sponsor a child</h3><p>Cover a child's full school year and receive termly updates. <a href="get-involved.html#sponsor-form">Start a sponsorship</a>.</p></li>
+          </ul>
+
+          <div class="promise-box">
+            <h3>Our promise to donors</h3>
+            <ul class="ticks">
+              <li>Your gift is used for the program you choose</li>
+              <li>You receive a receipt for every gift</li>
+              <li>We share updates on what your support achieves</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What your gift supports -->
+    <section class="section section--tint" aria-labelledby="supports-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="kicker">What your gift supports</p>
+          <h2 id="supports-title">Where your money goes</h2>
+        </header>
+        <!-- TODO: once figures are available, add a simple breakdown (e.g. % to programs vs running costs) -->
+        <ul class="ways ways--three">
+          <li class="way">
+            <h3>Back to School</h3>
+            <p>Fees, uniforms, books and sandals for children who would otherwise stay at home.</p>
+            <a class="text-link" href="programs.html#back-to-school">About this program</a>
+          </li>
+          <li class="way">
+            <h3>Care &amp; Nutrition</h3>
+            <p>Hot meals, food packs, health checks and basic medicine for families in hard times.</p>
+            <a class="text-link" href="programs.html#care-nutrition">About this program</a>
+          </li>
+          <li class="way">
+            <h3>Skills for Life</h3>
+            <p>Apprenticeships, starter kits, sport and mentoring for young people and adults.</p>
+            <a class="text-link" href="programs.html#skills-for-life">About this program</a>
+          </li>
+        </ul>
+      </div>
+    </section>
