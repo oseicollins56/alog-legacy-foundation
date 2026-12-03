@@ -339,7 +339,7 @@
         <p class="donate__kicker">Help us raise them up</p>
         <h2 id="donate-title">Your gift means a lot to a child. Give what you can.</h2>
 
-        <form class="donate-form" id="donate-form" novalidate>
+        <form class="donate-form" id="donate-form" data-handoff="donate.html" novalidate>
           <fieldset class="chips">
             <legend class="visually-hidden">Amount</legend>
             <label><input type="radio" name="amount" value="50"><span>GH₵ 50</span></label>
@@ -351,16 +351,19 @@
           <div class="donate-form__row">
             <label class="visually-hidden" for="donate-cause">Cause</label>
             <select id="donate-cause" name="cause">
-              <option>Where it's needed most</option>
-              <option>Back to School</option>
-              <option>Care &amp; Nutrition</option>
-              <option>Skills for Life</option>
+              <option value="needed-most">Where it's needed most</option>
+              <option value="back-to-school">Back to School</option>
+              <option value="care-nutrition">Care &amp; Nutrition</option>
+              <option value="skills-for-life">Skills for Life</option>
             </select>
-            <button class="btn btn--gold" type="submit" id="donate-btn">Give GH₵ 100 via WhatsApp</button>
+            <button class="btn btn--gold" type="submit" id="donate-btn">Give GH₵ 100</button>
           </div>
           <p class="form-note" id="donate-error" role="alert" hidden></p>
-          <p class="donate__note">We'll reply on WhatsApp with Mobile Money and bank details and a receipt. <a href="donate.html">Other ways to give</a></p>
-          <!-- TODO: add MoMo and bank details here once confirmed by the foundation -->
+          <ul class="donate__accounts" aria-label="Pay directly">
+            <li><span>MoMo</span>055 990 4915</li>
+            <li><span>Fidelity Bank</span>1050443180918</li>
+          </ul>
+          <p class="donate__note">Account name: ALOG LEGACY FOUNDATION LBG. <a href="donate.html#pay">All payment details</a></p>
         </form>
       </div>
     </section>

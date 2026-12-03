@@ -4,6 +4,11 @@
 
   // Main WhatsApp number (international format, no + or spaces)
   var WHATSAPP_NUMBER = "233558472722";
+
+  // Paystack public key (starts with pk_live_ or pk_test_), from the Paystack
+  // dashboard: Settings > API Keys & Webhooks. Leave empty until the account is
+  // approved; the donate page then shows the MoMo and bank steps instead.
+  var PAYSTACK_PUBLIC_KEY = "";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var params = new URLSearchParams(window.location.search);
 
@@ -128,44 +133,156 @@
     var err = document.getElementById("donate-error");
     var cause = document.getElementById("donate-cause");
     var custom = form.elements.custom;
-    var monthly = function () { var f = form.querySelector('input[name="frequency"]:checked'); return f && f.value === "monthly"; };
+    var emailInput = document.getElementById("donor-email");
+    var nameInput = document.getElementById("donor-name");
+    var handoff = form.getAttribute("data-handoff"); // home band hands over to the donate page
+    var paystackOn = !!PAYSTACK_PUBLIC_KEY && !handoff;
+
+    var monthly = function () { var f = form.querySelector('input[name="frequency"]:checked'); return !!f && f.value === "monthly"; };
     var amount = function () {
       var c = parseFloat(custom.value);
-      if (c > 0) return c;
+      if (c > 0) return Math.round(c * 100) / 100;
       var r = form.querySelector('input[name="amount"]:checked');
       return r ? parseFloat(r.value) : 0;
     };
     var cedis = function (n) { return "GH₵ " + n.toLocaleString("en-GH", { maximumFractionDigits: 2 }); };
+    var useOnline = function () { return paystackOn && !monthly(); };
     var label = function () {
       var a = amount();
-      btn.textContent = a > 0 ? "Give " + cedis(a) + (monthly() ? " a month" : "") + " via WhatsApp" : "Give via WhatsApp";
+      var text = a > 0 ? "Give " + cedis(a) + (monthly() ? " a month" : "") : "Give now";
+      if (useOnline() && a > 0) text = "Give " + cedis(a) + " now";
+      btn.textContent = text;
+      each("[data-paystack-only]", function (el) { el.hidden = !useOnline(); }, form);
+      if (emailInput) emailInput.required = useOnline();
     };
+    var showError = function (msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); };
 
-    // Pre-select a cause from links such as donate.html?cause=back-to-school
+    // Pre-fill from links such as donate.html?cause=back-to-school&amount=250
     var wanted = params.get("cause");
     if (wanted) {
-      Array.prototype.forEach.call(cause.options, function (o) {
-        var key = o.value || o.text.toLowerCase().replace(/&/g, "").replace(/[^a-z]+/g, "-");
-        if (key === wanted || o.value === wanted) cause.value = o.value;
-      });
+      Array.prototype.forEach.call(cause.options, function (o) { if (o.value === wanted) cause.value = wanted; });
+    }
+    var wantedAmount = parseFloat(params.get("amount"));
+    if (wantedAmount > 0) {
+      var preset = form.querySelector('input[name="amount"][value="' + wantedAmount + '"]');
+      if (preset) preset.checked = true;
+      else { custom.value = wantedAmount; each('input[name="amount"]', function (r) { r.checked = false; }, form); }
+    }
+    if (params.get("freq") === "monthly") {
+      var m = form.querySelector('input[name="frequency"][value="monthly"]');
+      if (m) m.checked = true;
     }
 
-    form.addEventListener("change", function (e) { if (e.target.name === "amount") custom.value = ""; label(); });
+    // Load Paystack only when it is switched on
+    var paystackReady = null;
+    var loadPaystack = function () {
+      if (!paystackReady) {
+        paystackReady = new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = "https://js.paystack.co/v2/inline.js";
+          s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      return paystackReady;
+    };
+    if (paystackOn) loadPaystack().catch(function () {});
+
+    form.addEventListener("change", function (e) { if (e.target.name === "amount") custom.value = ""; err.hidden = true; label(); });
     custom.addEventListener("input", function () {
       if (custom.value) each('input[name="amount"]', function (r) { r.checked = false; }, form);
       err.hidden = true; label();
     });
+
+    var next = document.getElementById("pay-next");
+    var sent = document.getElementById("pay-sent");
+    var thanks = document.getElementById("pay-thanks");
+    var causeText = function () { return cause.options[cause.selectedIndex].text; };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var a = amount();
-      if (!(a > 0)) { err.textContent = "Choose an amount or enter your own to continue."; err.hidden = false; custom.focus(); return; }
+      if (!(a > 0)) { showError("Choose an amount or enter your own to continue.", custom); return; }
       err.hidden = true;
-      var causeText = cause.options[cause.selectedIndex].text;
-      openWhatsApp("Hello ALOG Legacy Foundation, I would like to give " + cedis(a) + (monthly() ? " every month" : "") +
-        " towards: " + causeText + ". Please send me the payment details.");
+
+      // Home page: carry the choice over to the donate page
+      if (handoff) {
+        window.location.href = handoff + "?amount=" + encodeURIComponent(a) + "&cause=" + encodeURIComponent(cause.value) + "#donate-form";
+        return;
+      }
+
+      if (useOnline()) {
+        var email = emailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("Enter your email so Paystack can send your receipt.", emailInput); return; }
+        btn.disabled = true;
+        loadPaystack().then(function () {
+          var popup = new window.PaystackPop();
+          popup.newTransaction({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: email,
+            amount: Math.round(a * 100), // pesewas
+            currency: "GHS",
+            channels: ["mobile_money", "card"],
+            metadata: {
+              custom_fields: [
+                { display_name: "Program", variable_name: "program", value: causeText() },
+                { display_name: "Donor name", variable_name: "donor_name", value: nameInput ? nameInput.value.trim() : "" }
+              ]
+            },
+            onSuccess: function (tx) {
+              btn.disabled = false;
+              document.getElementById("pay-thanks-amount").textContent = cedis(a);
+              document.getElementById("pay-thanks-ref").textContent = tx.reference || "";
+              thanks.hidden = false; thanks.focus();
+            },
+            onCancel: function () { btn.disabled = false; },
+            onError: function () {
+              btn.disabled = false;
+              showError("Online payment couldn't start. Please try again, or pay by MoMo or bank transfer using the details on this page.");
+            }
+          });
+        }).catch(function () {
+          btn.disabled = false;
+          showError("Online payment couldn't load. Please check your connection, or pay by MoMo or bank transfer using the details on this page.");
+        });
+        return;
+      }
+
+      // Paying by MoMo or bank transfer: show the next step
+      document.getElementById("pay-next-amount").textContent = cedis(a) + (monthly() ? " each month" : "");
+      next.hidden = false;
+      next.focus();
+      if (window.innerWidth <= 900) {
+        var pay = document.getElementById("pay");
+        if (pay) setTimeout(function () { pay.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, 900);
+      }
     });
+
+    if (sent) sent.addEventListener("click", function () {
+      var a = amount();
+      var who = nameInput && nameInput.value.trim() ? " My name is " + nameInput.value.trim() + "." : "";
+      var mail = emailInput && emailInput.value.trim() ? " Please email my receipt to " + emailInput.value.trim() + "." : "";
+      openWhatsApp("Hello ALOG Legacy Foundation, I have sent " + cedis(a) + (monthly() ? " (monthly gift)" : "") +
+        " towards: " + causeText() + " by Mobile Money / bank transfer." + who + mail);
+    });
+
     label();
   }
+
+  // ---------- Copy buttons (account numbers) ----------
+  each("[data-copy]", function (b) {
+    var span = b.querySelector("span");
+    var original = span ? span.textContent : "";
+    b.addEventListener("click", function () {
+      var value = b.getAttribute("data-copy");
+      var done = function () {
+        b.classList.add("is-copied"); if (span) span.textContent = "Copied";
+        setTimeout(function () { b.classList.remove("is-copied"); if (span) span.textContent = original; }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(value).then(done, function () { window.prompt("Copy:", value); });
+      else window.prompt("Copy:", value);
+    });
+  });
 
   // ---------- WhatsApp forms (contact, volunteer, sponsorship) ----------
   each("form.wa-form", function (f) {

@@ -42,9 +42,21 @@ The mission, vision and values on the About page and the three policy pages are 
 - Phones download smaller copies of the large photos (`*-800.jpg`).
 - `manifest.webmanifest` lets visitors add the site to their home screen with the ALOG icon.
 
+## Online donations with Paystack
+
+The donate page is ready for Paystack (Mobile Money and card payments in cedis). Until it's switched on, it shows the MoMo and bank details and asks donors to confirm on WhatsApp.
+
+To switch it on:
+
+1. The foundation creates a Paystack account at paystack.com as a registered business (company limited by guarantee). Paystack asks for the Certificate of Incorporation, Form 3B and the TIN, and the settlement account (the Fidelity Bank account).
+2. Once Paystack approves the account, copy the **live public key** (starts with `pk_live_`) from Settings > API Keys & Webhooks. Never use or share the secret key (`sk_...`); it must not go on the website.
+3. Paste the public key into `PAYSTACK_PUBLIC_KEY` at the top of `assets/js/main.js`, commit and push.
+
+Donations then appear in the Paystack dashboard with the program and donor name, Paystack emails the donor a receipt, and money settles to the foundation's bank account. Monthly gifts still use the MoMo/bank route until Paystack subscription plans are set up.
+
 ## How donations and messages work
 
-There is no payment backend yet. The donation picker and every form (contact, volunteer, sponsorship) open WhatsApp to **055 847 2722** with a pre-filled message (amount, frequency, program, or the visitor's note). To change the number, edit `WHATSAPP_NUMBER` at the top of `assets/js/main.js` (international format, no `+`).
+Every form (contact, volunteer, sponsorship) opens WhatsApp to **055 847 2722** with a pre-filled message (amount, frequency, program, or the visitor's note). To change the number, edit `WHATSAPP_NUMBER` at the top of `assets/js/main.js` (international format, no `+`).
 
 ## Placeholders to replace before launch
 
@@ -54,7 +66,6 @@ Search `src/pages/` and `tools/build.py` for `PLACEHOLDER`, `TODO` and `DRAFT`:
 - **Testimonials**: quotes, names and roles.
 - **Events**: dates, times and places.
 - **News stories**: headlines, dates and text.
-- **MoMo / bank details**: add on the donate page and in the home donate band once confirmed.
 - **Founder story and what "ALOG" stands for** (About page).
 - **Team and board** section (About page).
 - **Safeguarding lead's name** (safeguarding policy).

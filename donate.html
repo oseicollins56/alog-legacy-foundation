@@ -108,16 +108,60 @@
               <option value="sponsor">Sponsor a child</option>
             </select>
           </label>
-          <button class="btn btn--gold btn--block" type="submit" id="donate-btn">Give GH₵ 100 via WhatsApp</button>
+          <div class="field-row">
+            <label class="field"><span>Your name <small>(optional)</small></span><input id="donor-name" name="donor-name" autocomplete="name"></label>
+            <label class="field"><span>Email for your receipt</span><input id="donor-email" name="donor-email" type="email" autocomplete="email" inputmode="email"></label>
+          </div>
+          <button class="btn btn--gold btn--block" type="submit" id="donate-btn">Give GH₵ 100</button>
           <p class="form-note" id="donate-error" role="alert" hidden></p>
-          <p class="form-small">We'll reply on WhatsApp with our Mobile Money and bank details, then send a receipt once your gift arrives. See our <a href="donation-terms.html">donation terms</a>.</p>
+          <p class="pay-secure" data-paystack-only hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Pay securely by Mobile Money or card with Paystack. Your receipt is emailed straight away.
+          </p>
+
+          <!-- Shown after "Give" when paying by MoMo or bank yourself -->
+          <div class="pay-next" id="pay-next" hidden tabindex="-1">
+            <h3>Next: send your gift</h3>
+            <p>Send <strong id="pay-next-amount">GH₵ 100</strong> to our Mobile Money or bank account (details on this page). Then let us know so we can send your receipt.</p>
+            <button class="btn btn--navy btn--block" type="button" id="pay-sent">I've sent my gift: tell ALOG on WhatsApp</button>
+          </div>
+
+          <!-- Shown after a successful Paystack payment -->
+          <div class="pay-thanks" id="pay-thanks" hidden tabindex="-1" role="status">
+            <h3>Thank you for your gift!</h3>
+            <p>Your payment of <strong id="pay-thanks-amount"></strong> was successful. Paystack has emailed your receipt. Reference: <span id="pay-thanks-ref"></span></p>
+          </div>
+
+          <p class="form-small">By giving you agree to our <a href="donation-terms.html">donation terms</a>.</p>
         </form>
 
-        <div class="donate-page__side">
-          <!-- TODO: add MoMo number/merchant name and bank details here once confirmed by ALOG -->
-          <h2>Other ways to give</h2>
+        <div class="donate-page__side" id="pay">
+          <h2>Pay by Mobile Money or bank</h2>
+          <p class="pay-intro">You can also send your gift directly to the foundation's accounts.</p>
+
+          <div class="pay-card">
+            <h3 class="pay-card__title"><span class="pay-card__badge pay-card__badge--momo">MoMo</span>Mobile Money</h3>
+            <dl class="pay-rows">
+              <div><dt>MoMo number</dt><dd><span class="pay-num">055 990 4915</span><button class="copy-btn" type="button" data-copy="0559904915" aria-label="Copy MoMo number"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></dd></div>
+              <div><dt>Account name</dt><dd>ALOG LEGACY FOUNDATION LBG</dd></div>
+            </dl>
+          </div>
+
+          <div class="pay-card">
+            <h3 class="pay-card__title"><span class="pay-card__badge">Bank</span>Bank transfer</h3>
+            <dl class="pay-rows">
+              <div><dt>Bank</dt><dd>Fidelity Bank</dd></div>
+              <div><dt>Branch</dt><dd>Dome Branch</dd></div>
+              <div><dt>Account name</dt><dd>ALOG LEGACY FOUNDATION LBG</dd></div>
+              <div><dt>Account number</dt><dd><span class="pay-num">1050443180918</span><button class="copy-btn" type="button" data-copy="1050443180918" aria-label="Copy account number"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></dd></div>
+            </dl>
+          </div>
+
+          <p class="pay-warning">Before you send, check that the account name shows <strong>ALOG LEGACY FOUNDATION LBG</strong>. We never ask for gifts to personal accounts.</p>
+          <p class="pay-receipt">After sending, <a href="https://wa.me/233558472722" target="_blank" rel="noopener">message us on WhatsApp</a> or call <a href="tel:+233558472722">055 847 2722</a> for your receipt.</p>
+
+          <h2 class="donate-page__more">Other ways to give</h2>
           <ul class="give-list">
-            <li><h3>Mobile Money or bank transfer</h3><p>Message us on <a href="https://wa.me/233558472722" target="_blank" rel="noopener">WhatsApp</a> or call <a href="tel:+233558472722">055 847 2722</a> and we'll share the details.</p></li>
             <li><h3>Donate items</h3><p>School bags, books, uniforms, sandals and non-perishable food. <a href="contact.html?reason=items">Arrange a drop-off</a>.</p></li>
             <li><h3>Sponsor a child</h3><p>Cover a child's full school year and receive termly updates. <a href="get-involved.html#sponsor-form">Start a sponsorship</a>.</p></li>
           </ul>
