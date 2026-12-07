@@ -51,6 +51,52 @@ ICON = {
 }
 
 
+# Partners and sponsors, in the order ALOG listed them.
+# (name, logo file in assets/img/partners/ or None, tile background matching the logo)
+PARTNERS = [
+    ("ALOG Construction & Real Estate", "alog-construction.jpg", "#ffffff"),
+    ("Liz-Martins Law Consult", "liz-martins-law-consult.jpg", "#ffffff"),
+    ("Spektar Luxury Works", "spektar-luxury-works.jpg", "#ede9dd"),
+    ("GED Logistics", "ged-logistics.jpg", "#fefefe"),
+    ("Softlife Automobile", "softlife-automobile.jpg", "#000000"),
+    ("HighStar Autos", "highstar-autos.jpg", "#000000"),
+    ("Richstar Farms", None, None),  # TODO: add logo when received
+    ("The Scent Man", "the-scent-man.jpg", "#ffffff"),
+    ("iShopflexx Electronics", "ishopflexx.jpg", "#fefefe"),
+    ("Royal Aura Essence", "royal-aura-essence.jpg", "#000000"),
+    ("FM Events & Catering Services", "fm-events-catering.jpg", "#ffffff"),
+]
+
+
+def partners_section():
+    tiles = []
+    for name, logo, bg in PARTNERS:
+        label = html.escape(name)
+        if logo:
+            art = (f'<span class="partner__logo" style="background:{bg}">'
+                   f'<img src="assets/img/partners/{logo}" alt="{label} logo" loading="lazy" decoding="async"></span>')
+        else:
+            art = f'<span class="partner__logo partner__logo--text" aria-hidden="true">{label}</span>'
+        tiles.append(f'          <li class="partner">{art}<span class="partner__name">{label}</span></li>')
+    items = "\n".join(tiles)
+    return f"""
+    <!-- Partners and sponsors (edit the list in tools/build.py) -->
+    <section class="section partners" aria-labelledby="partners-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="kicker">Partners and sponsors</p>
+          <h2 id="partners-title">The businesses standing with us</h2>
+          <p class="section-head__lead">These partners and sponsors help us bring care, education and opportunity to children across Ghana. Thank you.</p>
+        </header>
+        <ul class="partner-grid">
+{items}
+        </ul>
+        <p class="section-more"><a class="btn btn--navy" href="contact.html?reason=partner">Become a partner</a></p>
+      </div>
+    </section>
+"""
+
+
 def socials(cls):
     items = [(FB, "Facebook", "fb"), (IG, "Instagram", "ig"), (TT, "TikTok", "tt")]
     lis = "".join(
@@ -257,6 +303,7 @@ def main():
             raise SystemExit(f"{path.name}: missing <!--meta {{...}} --> line")
         meta = json.loads(m.group(1))
         body = text[m.end():]
+        body = body.replace("<!--partners-->", partners_section())
         name = path.stem
         jsonld = meta.get("jsonld")
         if jsonld:

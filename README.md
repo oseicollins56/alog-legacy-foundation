@@ -42,6 +42,10 @@ The mission, vision and values on the About page and the three policy pages are 
 - Phones download smaller copies of the large photos (`*-800.jpg`).
 - `manifest.webmanifest` lets visitors add the site to their home screen with the ALOG icon.
 
+## Partners and sponsors
+
+The partners section appears on the Home and About pages. To add, remove or reorder a partner, edit the `PARTNERS` list near the top of `tools/build.py`, put the logo in `assets/img/partners/`, and rebuild. A partner without a logo shows its name in a plain tile (currently Richstar Farms).
+
 ## Online donations with Paystack
 
 The donate page is ready for Paystack (Mobile Money and card payments in cedis). Until it's switched on, it shows the MoMo and bank details and asks donors to confirm on WhatsApp.
@@ -71,6 +75,7 @@ Search `src/pages/` and `tools/build.py` for `PLACEHOLDER`, `TODO` and `DRAFT`:
 - **Safeguarding lead's name** (safeguarding policy).
 - **Registration details** (footer, in `tools/build.py`).
 - **Sponsorship cost** (Programs page).
+- **Richstar Farms logo** (partners section).
 - **Photos**: all photos are placeholders from Unsplash (see `CREDITS.md`). Replace with the foundation's own photos using the same file names to keep the layout.
 
 Confirm 055 847 2722 is on WhatsApp.

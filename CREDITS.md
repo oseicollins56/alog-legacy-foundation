@@ -29,3 +29,5 @@ Placeholder photos are from Unsplash and Pexels (free under their licenses). Rep
 | gallery-R.jpg | https://unsplash.com/photos/three-boys-smiling-during-daytime-YMpvL5eAtg0 |
 | gallery-S.jpg | https://unsplash.com/photos/smiling-boy-in-orange-collar-top-during-daytime-p8qMRZXCLd0 |
 | gallery-X.jpg | https://unsplash.com/photos/boy-standing-near-stairs-doing-peace-sign-at-daytime-4LunKr1gTd8 |
+
+Partner logos in `assets/img/partners/` are the partners' own marks, supplied by ALOG Legacy Foundation for use on this site.
