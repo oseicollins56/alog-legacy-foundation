@@ -48,9 +48,9 @@ The partners section appears on the Home and About pages. To add, remove or reor
 
 ## Online donations with Paystack
 
-The donate page is ready for Paystack (Mobile Money and card payments in cedis). Until it's switched on, it shows the MoMo and bank details and asks donors to confirm on WhatsApp.
+Paystack is switched on (live public key set in `assets/js/main.js`, December 2026). One-time gifts on the donate page open Paystack's checkout for Mobile Money or card in cedis. Monthly gifts, and anyone who prefers, use the MoMo and bank details shown on the page.
 
-To switch it on:
+How it was set up (for reference, or to change the key):
 
 1. The foundation creates a Paystack account at paystack.com as a registered business (company limited by guarantee). Paystack asks for the Certificate of Incorporation, Form 3B and the TIN, and the settlement account (the Fidelity Bank account).
 2. Once Paystack approves the account, copy the **live public key** (starts with `pk_live_`) from Settings > API Keys & Webhooks. Never use or share the secret key (`sk_...`); it must not go on the website.

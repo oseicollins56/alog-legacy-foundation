@@ -8,7 +8,7 @@
   // Paystack public key (starts with pk_live_ or pk_test_), from the Paystack
   // dashboard: Settings > API Keys & Webhooks. Leave empty until the account is
   // approved; the donate page then shows the MoMo and bank steps instead.
-  var PAYSTACK_PUBLIC_KEY = "";
+  var PAYSTACK_PUBLIC_KEY = "pk_live_74a41f1b9ea5698fcb012943a71b1e182d07b619";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var params = new URLSearchParams(window.location.search);
 
