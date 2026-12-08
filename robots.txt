@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oseicollins56.github.io/alog-legacy-foundation/sitemap.xml
+Sitemap: https://aloglagacyfoundation.com/sitemap.xml

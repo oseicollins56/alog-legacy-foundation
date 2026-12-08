@@ -34,6 +34,10 @@ The mission, vision and values on the About page and the three policy pages are 
 2. In the repository, open **Settings > Pages**, set **Source** to "Deploy from a branch", choose `main` and `/ (root)`, then save.
 3. After a minute the site is live at `https://<your-username>.github.io/alog-legacy-foundation/`.
 
+## Domain
+
+The site is served at **https://aloglagacyfoundation.com** (registered at GoDaddy). The `CNAME` file in this repository tells GitHub Pages to use it. GoDaddy DNS has four A records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME for `www` pointing to `oseicollins56.github.io`. Don't delete the `CNAME` file, or the domain stops working.
+
 ## Phone features
 
 - Bottom bar on phones and tablets with Call, WhatsApp and Donate (hidden while typing in a form).
