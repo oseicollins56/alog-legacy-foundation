@@ -72,7 +72,6 @@ Search `src/pages/` and `tools/build.py` for `PLACEHOLDER`, `TODO` and `DRAFT`:
 
 - **Cause figures**: raised and goal amounts on the three cause cards (also update `--p`, the % label and `aria-valuenow`).
 - **Testimonials**: quotes, names and roles.
-- **Event time and venue**: the 26 December launch shows "To be announced" (edit `EVENT` in `tools/build.py`).
 - **News stories**: headlines, dates and text.
 - **Founder story and what "ALOG" stands for** (About page).
 - **Team and board** section (About page).

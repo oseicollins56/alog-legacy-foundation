@@ -104,8 +104,8 @@ EVENT = {
     "day": "26", "month": "Dec",
     "date_long": "Saturday, 26 December 2026",
     "title": "Kids Party and Launch of ALOG Legacy Foundation",
-    "time": "To be announced",   # TODO: add time
-    "venue": "To be announced",  # TODO: add venue
+    "time": "10:00 am to 2:00 pm",
+    "venue": "GE-312-2348, Vanilla St 3, Haatso-Atomic",
     "image": "gallery-P.jpg",
 }
 
