@@ -346,6 +346,19 @@
     });
   });
 
+  // ---------- Event countdown ("In 5 days", "Today", "Held on ...") ----------
+  each("[data-countdown]", function (el) {
+    var parts = el.getAttribute("data-countdown").split("-");
+    var day = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var days = Math.round((day - now) / 86400000);
+    var date = el.textContent;
+    if (days > 1) el.textContent = date + " (in " + days + " days)";
+    else if (days === 1) el.textContent = date + " (tomorrow)";
+    else if (days === 0) el.textContent = "Today: " + date;
+    else el.textContent = "Held on " + date;
+  });
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();

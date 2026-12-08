@@ -98,6 +98,55 @@ def partners_section(on_page=False):
 """
 
 
+# Upcoming event shown on Home and Get involved. Update here, then rebuild.
+EVENT = {
+    "iso": "2026-12-26",
+    "day": "26", "month": "Dec",
+    "date_long": "Saturday, 26 December 2026",
+    "title": "Kids Party and Launch of ALOG Legacy Foundation",
+    "time": "To be announced",   # TODO: add time
+    "venue": "To be announced",  # TODO: add venue
+    "image": "gallery-P.jpg",
+}
+
+
+def event_section(tint=False):
+    e = EVENT
+    rsvp = "https://wa.me/233558472722?text=" + "Hello%20ALOG%20Legacy%20Foundation%2C%20I%27d%20like%20to%20attend%20the%20Kids%20Party%20and%20Launch%20on%2026%20December."
+    return f"""
+    <!-- Upcoming event (edit EVENT in tools/build.py) -->
+    <section class="section events{' section--tint' if tint else ''}" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="kicker">Upcoming event</p>
+          <h2 id="events-title">Join us for our launch</h2>
+        </header>
+        <article class="feature-event">
+          <div class="feature-event__media">
+            <img src="assets/img/{e['image']}" alt="A crowd of smiling children" width="700" height="467" loading="lazy" decoding="async">
+            <time class="event__date" datetime="{e['iso']}"><b>{e['day']}</b>{e['month']}</time>
+          </div>
+          <div class="feature-event__body">
+            <p class="feature-event__when" data-countdown="{e['iso']}">{e['date_long']}</p>
+            <h3>{e['title']}</h3>
+            <p>We're officially launching ALOG Legacy Foundation with a party for the children and families we serve. Come and celebrate with us, meet the team and see how you can be part of the work.</p>
+            <dl class="feature-event__facts">
+              <div><dt>Date</dt><dd>{e['date_long']}</dd></div>
+              <div><dt>Time</dt><dd>{e['time']}</dd></div>
+              <div><dt>Venue</dt><dd>{e['venue']}</dd></div>
+            </dl>
+            <div class="feature-event__actions">
+              <a class="btn btn--gold" href="{rsvp}" target="_blank" rel="noopener">I'll be there: tell us on WhatsApp</a>
+              <a class="btn btn--outline" href="donate.html">Support the party</a>
+            </div>
+            <p class="feature-event__more">Want to help on the day? <a class="text-link" href="get-involved.html#volunteer-form">Volunteer with us</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+"""
+
+
 def socials(cls):
     items = [(FB, "Facebook", "fb"), (IG, "Instagram", "ig"), (TT, "TikTok", "tt")]
     lis = "".join(
@@ -305,6 +354,7 @@ def main():
             raise SystemExit(f"{path.name}: missing <!--meta {{...}} --> line")
         meta = json.loads(m.group(1))
         body = text[m.end():]
+        body = body.replace("<!--event-tint-->", event_section(tint=True)).replace("<!--event-->", event_section())
         body = body.replace("<!--partners-page-->", partners_section(on_page=True)).replace("<!--partners-->", partners_section())
         name = path.stem
         jsonld = meta.get("jsonld")
