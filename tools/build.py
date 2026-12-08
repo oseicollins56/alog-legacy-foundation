@@ -35,6 +35,7 @@ TT = "https://www.tiktok.com/@aloglegacyfoundation"
 NAV = [
     ("about", "about.html", "About"),
     ("programs", "programs.html", "Programs"),
+    ("partners", "partners.html", "Partners"),
     ("involved", "get-involved.html", "Get involved"),
     ("news", "news.html", "News"),
     ("contact", "contact.html", "Contact"),
@@ -68,7 +69,7 @@ PARTNERS = [
 ]
 
 
-def partners_section():
+def partners_section(on_page=False):
     tiles = []
     for name, logo, bg in PARTNERS:
         label = html.escape(name)
@@ -84,14 +85,14 @@ def partners_section():
     <section class="section partners" aria-labelledby="partners-title">
       <div class="container">
         <header class="section-head section-head--center">
-          <p class="kicker">Partners and sponsors</p>
+          <p class="kicker">{"With thanks to" if on_page else "Partners and sponsors"}</p>
           <h2 id="partners-title">The businesses standing with us</h2>
           <p class="section-head__lead">These partners and sponsors help us bring care, education and opportunity to children across Ghana. Thank you.</p>
         </header>
         <ul class="partner-grid">
 {items}
         </ul>
-        <p class="section-more"><a class="btn btn--navy" href="contact.html?reason=partner">Become a partner</a></p>
+        {"" if on_page else '<p class="section-more"><a class="btn btn--navy" href="partners.html">Partners and sponsors</a></p>'}
       </div>
     </section>
 """
@@ -222,6 +223,7 @@ def footer():
         <ul>
           <li><a href="about.html">About us</a></li>
           <li><a href="programs.html">Programs</a></li>
+          <li><a href="partners.html">Partners and sponsors</a></li>
           <li><a href="get-involved.html">Get involved</a></li>
           <li><a href="news.html">News</a></li>
           <li><a href="donate.html">Donate</a></li>
@@ -303,7 +305,7 @@ def main():
             raise SystemExit(f"{path.name}: missing <!--meta {{...}} --> line")
         meta = json.loads(m.group(1))
         body = text[m.end():]
-        body = body.replace("<!--partners-->", partners_section())
+        body = body.replace("<!--partners-page-->", partners_section(on_page=True)).replace("<!--partners-->", partners_section())
         name = path.stem
         jsonld = meta.get("jsonld")
         if jsonld:
