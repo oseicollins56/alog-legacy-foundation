@@ -66,6 +66,8 @@ PARTNERS = [
     ("iShopflexx Electronics", "ishopflexx.jpg", "#fefefe"),
     ("Royal Aura Essence", "royal-aura-essence.jpg", "#000000"),
     ("FM Events & Catering Services", "fm-events-catering.jpg", "#ffffff"),
+    ("Nakjay Global", "nakjay-global.jpg", "#ffffff"),
+    ("AGI Lumen Limited", "agi-lumen.jpg", "#ffffff"),
 ]
 
 
