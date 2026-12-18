@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "pages"
 
 # Change this when the foundation moves to its own domain (keep the trailing /)
-BASE_URL = "https://aloglagacyfoundation.com/"
+BASE_URL = "https://aloglegacyfoundation.com/"
 
 SITE = "ALOG Legacy Foundation"
 PHONE_TEL = "+233558472722"
