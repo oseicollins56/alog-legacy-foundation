@@ -68,6 +68,7 @@ PARTNERS = [
     ("FM Events & Catering Services", "fm-events-catering.jpg", "#ffffff"),
     ("Nakjay Global", "nakjay-global.jpg", "#ffffff"),
     ("AGI Lumen Limited", "agi-lumen.jpg", "#ffffff"),
+    ("Divine Automotive", "divine-automotive.jpg", "#000000"),
 ]
 
 
