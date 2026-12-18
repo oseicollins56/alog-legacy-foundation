@@ -73,7 +73,7 @@ Search `src/pages/` and `tools/build.py` for `PLACEHOLDER`, `TODO` and `DRAFT`:
 - **Cause figures**: raised and goal amounts on the three cause cards (also update `--p`, the % label and `aria-valuenow`).
 - **Testimonials**: quotes, names and roles.
 - **News stories**: headlines, dates and text.
-- **Founder story and what "ALOG" stands for** (About page).
+- **What "ALOG" stands for** (About page, if they want it explained).
 - **Team and board** section (About page).
 - **Safeguarding lead's name** (safeguarding policy).
 - **Registration details** (footer, in `tools/build.py`).

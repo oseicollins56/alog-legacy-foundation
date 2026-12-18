@@ -773,6 +773,23 @@ a.story__media { display: block; }
   .feature-event__actions .btn { flex: 1 1 100%; }
 }
 
+/* About: the founders' inspiration */
+.inspiration__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.inspiration__head { position: sticky; top: calc(var(--header-h) + 28px); }
+.inspiration__head h2 { margin-top: 0; }
+.inspiration__quote { margin: 28px 0 0; padding: 26px 26px 26px 30px; border-radius: var(--radius-lg); background: var(--navy); color: #fff; position: relative; }
+.inspiration__quote::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 5px; border-radius: 0 4px 4px 0; background: var(--gold); }
+.inspiration__quote p { font-family: var(--font-head); font-size: clamp(1.15rem, 1rem + .5vw, 1.35rem); line-height: 1.45; }
+.inspiration__story p { color: var(--ink); font-size: 1.05rem; line-height: 1.8; }
+.inspiration__story .inspiration__lead { font-size: 1.15rem; color: var(--navy); font-weight: 600; }
+.inspiration__sign { margin-top: 28px !important; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-script); font-size: 2rem !important; color: var(--gold-deep) !important; line-height: 1.1 !important; }
+.inspiration__sign span { display: block; margin-top: 6px; font-family: var(--font-body); font-size: .9rem; font-weight: 700; color: var(--muted); }
+#inspiration { scroll-margin-top: calc(var(--header-h) + 8px); }
+@media (max-width: 900px) {
+  .inspiration__inner { grid-template-columns: 1fr; }
+  .inspiration__head { position: static; }
+}
+
 /* Inner pages: tablets and phones */
 @media (max-width: 1040px) {
   .steps { grid-template-columns: 1fr 1fr; row-gap: 36px; }
