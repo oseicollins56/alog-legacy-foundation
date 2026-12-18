@@ -172,6 +172,7 @@ def head(meta, name):
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>if(location.protocol==="http:"&&/(^|\.)aloglegacyfoundation\.com$/.test(location.hostname))location.replace("https://aloglegacyfoundation.com"+location.pathname+location.search+location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{base}
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{desc}">{noindex}
